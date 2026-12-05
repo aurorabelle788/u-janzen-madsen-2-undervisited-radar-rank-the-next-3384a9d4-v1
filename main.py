@@ -167,7 +167,9 @@ def main():
     with open(in_path, "r", encoding="utf-8") as fh:
         snapshot = json.load(fh)
     ranked = rank_games(snapshot["games"])
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    out_dir = os.path.dirname(out_path)
+    if out_dir:  # bare filename (e.g. local `main.py in.json out.json`)
+        os.makedirs(out_dir, exist_ok=True)  # makedirs("") would raise
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump({"ranked": ranked}, fh)
         fh.write("\n")
